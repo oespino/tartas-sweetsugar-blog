@@ -1,0 +1,28 @@
+# Lanza un despliegue de producción en Vercel cada día, para que aparezcan
+# las recetas cuya fecha ya ha llegado.
+#
+# Requiere el secreto VERCEL_DEPLOY_HOOK en GitHub (Settings → Secrets and
+# variables → Actions) con la URL del deploy hook de Vercel para la rama main
+# (Vercel → Settings → Git → Deploy Hooks).
+name: Despliegue diario
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # 05:00 UTC = 06:00 (invierno) / 07:00 (verano) en España
+  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar al deploy hook de Vercel
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::error::Falta el secreto VERCEL_DEPLOY_HOOK"
+            exit 1
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK"

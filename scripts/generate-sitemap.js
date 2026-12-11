@@ -3,16 +3,11 @@
 const fs = require('fs')
 const path = require('path')
 const matter = require('gray-matter')
+const { toDay, isPublished } = require('../lib/publishDate')
 
 const SITE_URL = 'https://www.sweet-sugar.es'
 const postsDirectory = path.join(process.cwd(), 'posts')
 const outputFile = path.join(process.cwd(), 'public', 'sitemap.xml')
-
-function toDay(date) {
-    // gray-matter devuelve un string si la fecha va entre comillas y un Date si no
-    const value = date instanceof Date ? date.toISOString() : String(date || '')
-    return /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : ''
-}
 
 function escapeXml(text) {
     return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
@@ -22,8 +17,10 @@ const posts = fs.readdirSync(postsDirectory)
     .filter(fileName => fileName.endsWith('.md'))
     .map(fileName => {
         const { data } = matter(fs.readFileSync(path.join(postsDirectory, fileName), 'utf8'))
-        return { id: fileName.replace(/\.md$/, ''), lastmod: toDay(data.date) }
+        return { id: fileName.replace(/\.md$/, ''), lastmod: toDay(data.date), published: isPublished(data.date) }
     })
+    // Los posts programados (fecha futura) no entran hasta su día
+    .filter(post => post.published)
     .sort((a, b) => a.id.localeCompare(b.id))
 
 // La portada y el recetario cambian cuando se publica una receta nueva

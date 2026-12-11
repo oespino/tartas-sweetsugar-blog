@@ -4,6 +4,7 @@ import Header from '../../components/Header'
 import Detail from '../../components/Detail'
 import PreviewSmall from '../../components/PreviewSmall'
 import { getAllPostIds, getPostData, getRecipeData, getRelatedPosts } from '../../lib/posts'
+import { isPublished } from '../../lib/publishDate'
 
 export default function PostDetail({ post, recipe, related }) {
 
@@ -116,6 +117,9 @@ export async function getStaticProps({ params }) {
         if (error.code === 'ENOENT') return { notFound: true }
         throw error
     }
+    // Post programado: en producción no llega aquí (no está en getStaticPaths), pero en desarrollo
+    // fallback: 'blocking' sí lo pediría
+    if (!isPublished(post.date)) return { notFound: true }
     return {
         props: {
             post,
