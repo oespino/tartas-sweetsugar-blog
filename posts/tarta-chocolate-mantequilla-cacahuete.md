@@ -1,15 +1,16 @@
 ---
 title: "Tarta de chocolate y mantequilla de cacahuete"
-date: "2026-12-15"
+date: "2026-12-16"
 category: "receta"
 image: "tarta-chocolate-cacahuetes.jpg"
+related: [bizcocho-chocolate-sin-huevo]
 ---
 
 ## INGREDIENTES PARA UNA TARTA DE 18CM DE DIÁMETRO
 
 ### Para el bizcocho
 
-- 1 bizcocho de chocolate de 18cm de diámetro (podéis ver una receta de bizcocho de chocolate en mi cuenta de [Instagram](https://www.instagram.com/tartas_sweetsugar/))
+- 1 bizcocho de chocolate de 18cm de diámetro (podéis usar mi [bizcocho de chocolate sin huevo](/post/bizcocho-chocolate-sin-huevo))
 
 ### Para el relleno de crema de mantequilla de cacahuete
 
