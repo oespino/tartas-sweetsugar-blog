@@ -3,7 +3,7 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import PreviewDetailed from '../components/PreviewDetailed'
 import PreviewSmall from '../components/PreviewSmall'
-import { getLastPostsData, getPostData } from '../lib/posts'
+import { getLastPostsData, getPostSummary } from '../lib/posts'
 
 export default function Home({ veryLastPost, lastPosts }) {
 
@@ -28,12 +28,12 @@ export default function Home({ veryLastPost, lastPosts }) {
       <Header />
 
       <main className="grow pb-16">
-        <section className="mx-auto w-full max-w-3xl px-4 pt-16 sm:pt-20">
-          {veryLastPost ? <PreviewDetailed id={veryLastPost.id} title={veryLastPost.title} contentHtml={veryLastPost.contentHtml} image={veryLastPost.image} />
+        <section className="mx-auto w-full max-w-screen-lg px-4 pt-16 sm:pt-20">
+          {veryLastPost ? <PreviewDetailed id={veryLastPost.id} title={veryLastPost.title} image={veryLastPost.image} summary={veryLastPost.summary} />
             : ''}
         </section>
         <section className="mx-auto w-full max-w-screen-lg px-4 pt-14">
-          <h2 className='text-center text-3xl font-bold'>Últimas recetas</h2>
+          <h2 className='text-center text-3xl font-bold'>Más recetas</h2>
           <div className="mx-auto mt-3 mb-10 h-1 w-16 rounded-full bg-yellow-800/30"></div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {lastPosts && lastPosts.length ? lastPosts.map(post => (
@@ -51,10 +51,10 @@ export default function Home({ veryLastPost, lastPosts }) {
 }
 
 export async function getStaticProps() {
-  const posts = await getLastPostsData()
+  const posts = getLastPostsData()
   const lastPosts = posts.slice(1, 7)
-  const veryLastPostId = posts[0].id
-  const veryLastPost = await getPostData(veryLastPostId)
+  const { id, title, image } = posts[0]
+  const veryLastPost = { id, title, image, summary: getPostSummary(id) }
   return {
     props: {
       veryLastPost,
