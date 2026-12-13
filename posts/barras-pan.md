@@ -1,6 +1,6 @@
 ---
 title: "Barras de pan"
-date: "2026-12-20"
+date: "2026-12-29"
 category: "receta"
 image: "barras-pan.jpg"
 description: "Barras de pan. Receta casera paso a paso. Ingredientes: harina de fuerza, levadura de panadería, agua templada, sal y aceite de oliva."

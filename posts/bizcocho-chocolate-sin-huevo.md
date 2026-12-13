@@ -1,6 +1,6 @@
 ---
 title: "Bizcocho de chocolate sin huevo"
-date: "2026-12-15"
+date: "2026-12-17"
 category: "receta"
 image: "bizcocho-chocolate.jpg"
 ---

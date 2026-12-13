@@ -1,6 +1,6 @@
 ---
 title: "Tarta de chocolate y mantequilla de cacahuete"
-date: "2026-12-16"
+date: "2026-12-20"
 category: "receta"
 image: "tarta-chocolate-cacahuetes.jpg"
 related: [bizcocho-chocolate-sin-huevo]

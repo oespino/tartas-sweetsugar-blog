@@ -1,6 +1,6 @@
 ---
 title: "Tarta de yogur"
-date: "2026-12-17"
+date: "2026-12-23"
 category: "receta"
 image: "tarta-yogur.jpg"
 ---
