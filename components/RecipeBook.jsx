@@ -1,31 +1,45 @@
-import Link from "next/link"
+import { useState } from 'react'
+import PreviewSmall from './PreviewSmall'
+
+// Lowercase and without accents, so that "limon" finds "Limón"
+function normalize(text) {
+    return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
 
 export default function RecipeBook({ posts }) {
+    const [search, setSearch] = useState('')
 
-    const entries = Object.keys(posts).sort((a, b) => {
-        if (a < b) return -1
-        return 1
+    const words = normalize(search).split(/\s+/).filter(Boolean)
+    const results = posts.filter(post => {
+        const title = normalize(post.title)
+        return words.every(word => title.includes(word))
     })
 
     return (
-        <main className="flex grow items-start justify-center px-4">
-            <div className="my-12 w-full max-w-screen-lg rounded-2xl bg-white p-6 shadow-sm ring-1 ring-yellow-800/10 sm:my-16 sm:p-10 lg:px-12">
-                <h1 className="text-4xl font-bold">Recetario</h1>
-                <div className="mt-3 mb-8 h-1 w-16 rounded-full bg-yellow-800/30"></div>
-                <div className="gap-x-12 sm:columns-2 lg:columns-3">
-                    {entries && entries.length ? entries.map(letter => (
-                        <section key={letter} className='mb-8 break-inside-avoid'>
-                            <h2 className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-yellow-800 text-xl font-bold text-yellow-100">{letter}</h2>
-                            <ul className="space-y-2 border-l-2 border-yellow-800/20 pl-4">
-                                {posts[letter] && posts[letter].length ? posts[letter].map(post => (
-                                    <li key={post.id} className="leading-snug">
-                                        <Link className="font-semibold underline-offset-4 transition-colors hover:underline" href={`/post/${post.id}`}>{post.title}</Link>
-                                    </li>
-                                )) : ''}
-                            </ul>
-                        </section>
-                    )) : ''}
+        <main className="mx-auto w-full max-w-screen-lg grow px-4 pt-16 pb-16 sm:pt-20">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <h1 className="text-4xl font-bold">Recetario</h1>
+                    <div className="mt-3 h-1 w-16 rounded-full bg-yellow-800/30"></div>
                 </div>
+                <input
+                    type="search"
+                    value={search}
+                    onChange={event => setSearch(event.target.value)}
+                    placeholder="Buscar receta..."
+                    aria-label="Buscar receta"
+                    className="w-full rounded-full bg-white px-5 py-3 shadow-sm ring-1 ring-yellow-800/20 placeholder:text-yellow-800/70 sm:w-72"
+                />
+            </div>
+            <p role="status" className="mt-6 mb-4">
+                {results.length === 0
+                    ? 'No hay ninguna receta con ese nombre. Prueba con otra palabra.'
+                    : `${results.length} ${results.length === 1 ? 'receta' : 'recetas'}`}
+            </p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+                {results.map(post => (
+                    <PreviewSmall key={post.id} id={post.id} title={post.title} image={post.image} compact />
+                ))}
             </div>
         </main>
     )

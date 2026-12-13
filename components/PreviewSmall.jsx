@@ -1,7 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-export default function PreviewSmall({ id, title, date, category, image }) {
+// compact: smaller card for the recipe book, where the title is a second-level heading
+export default function PreviewSmall({ id, title, image, compact = false }) {
+    const Title = compact ? 'h2' : 'h3'
 
     return (
         <article className="h-full">
@@ -15,11 +17,13 @@ export default function PreviewSmall({ id, title, date, category, image }) {
                         src={`/images/${image}`}
                         height={256}
                         width={320}
-                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw"
+                        sizes={compact
+                            ? '(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw'
+                            : '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw'}
                         className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                     />
                 </div>
-                <h3 className="grow p-4 text-lg font-bold leading-snug">{title}</h3>
+                <Title className={`grow font-bold leading-snug ${compact ? 'p-3 sm:p-4' : 'p-4 text-lg'}`}>{title}</Title>
             </Link>
         </article>
     )

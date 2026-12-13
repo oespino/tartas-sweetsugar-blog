@@ -30,18 +30,18 @@ export default function RecipePage({ posts }) {
     )
 }
 
+// Leading signs are ignored, so that "¡¡Tarta de Halloween...!!" is sorted under the T
+function sortKey(title) {
+    return title.replace(/^[^\p{L}\p{N}]+/u, '')
+}
+
 export async function getStaticProps() {
-    const posts = getSortedPostsData('title', 'ASC')
-    const postObjectGroupByLetter = {}
-    for (const post of posts) {
-        const titleFormatted = post.title.replace(/[^\w]/g, '')
-        const initialLetter = titleFormatted[0].toUpperCase()
-        if (!postObjectGroupByLetter[initialLetter]) postObjectGroupByLetter[initialLetter] = []
-        postObjectGroupByLetter[initialLetter].push(post)
-    }
+    const posts = getSortedPostsData()
+        .map(({ id, title, image }) => ({ id, title, image }))
+        .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title), 'es'))
     return {
         props: {
-            posts: postObjectGroupByLetter
+            posts
         }
     }
 }
