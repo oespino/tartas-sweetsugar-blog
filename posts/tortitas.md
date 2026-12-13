@@ -17,7 +17,7 @@ image: "tortitas.jpg"
 
 ## ELABORACIÓN
 
-1. En un recipiente, mezclamos todos los ingredientes con ayuda de una batidora
+1. En un recipiente, mezclamos el huevo, la leche, la levadura, la harina y la sal con ayuda de una batidora
 2. Dejamos reposar la mezcla y mientras vamos calentando un poquito de mantequilla o aceite en una sartén
 3. Cuando esté caliente, echamos un poco de la mezcla, controlando el fuego para que no se queme, y cuando veamos burbujitas le damos la vuelta a la tortita (la segunda cara tardará menos en hacerse que la primera)
 4. Repetimos el proceso hasta que no nos quede masa de tortitas
