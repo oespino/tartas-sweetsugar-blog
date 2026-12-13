@@ -75,7 +75,7 @@ export default function PostDetail({ post, recipe, related }) {
             <Header />
 
             <main className="grow px-4">
-                <div className="mx-auto my-12 w-full max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-yellow-800/10 sm:my-16 sm:p-10">
+                <div className="mx-auto mt-16 mb-12 w-full max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-yellow-800/10 sm:my-16 sm:p-10">
                     <Detail id={post.id} title={post.title} date={post.date} image={post.image} contentHtml={post.contentHtml} />
                 </div>
 

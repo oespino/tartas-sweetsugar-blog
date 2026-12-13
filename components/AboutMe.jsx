@@ -5,7 +5,7 @@ export default function AboutMe() {
 
     return (
         <main className="flex grow items-start justify-center px-4">
-            <div className="my-12 w-full max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-yellow-800/10 sm:my-16 sm:p-10">
+            <div className="mt-16 mb-12 w-full max-w-3xl rounded-2xl bg-white p-6 shadow-sm ring-1 ring-yellow-800/10 sm:my-16 sm:p-10">
                 <div className="text-4xl font-bold">
                     <h1>Sobre mí</h1>
                     <div className="mt-3 h-1 w-16 rounded-full bg-yellow-800/30"></div>

@@ -5,7 +5,7 @@ export default function Footer() {
 
     const footerNavs = [
         {
-            title: "HOME",
+            title: "INICIO",
             location: '/'
         },
         {
