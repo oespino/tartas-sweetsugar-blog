@@ -1,6 +1,27 @@
 import Image from 'next/image'
+import { useEffect } from 'react'
+
+const INSTAGRAM_SCRIPT_ID = 'instagram-embed'
+
+// Turns the Instagram placeholders of the page into the actual videos
+function loadInstagramVideos() {
+    if (window.instgrm) {
+        window.instgrm.Embeds.process()
+    } else if (!document.getElementById(INSTAGRAM_SCRIPT_ID)) {
+        // the script processes the page by itself when it finishes loading
+        const script = document.createElement('script')
+        script.id = INSTAGRAM_SCRIPT_ID
+        script.src = 'https://www.instagram.com/embed.js'
+        script.async = true
+        document.body.appendChild(script)
+    }
+}
 
 export default function Detail({ id, title, date, category, image, contentHtml }) {
+
+    useEffect(() => {
+        if (contentHtml.includes('instagram-media')) loadInstagramVideos()
+    }, [contentHtml])
 
     function handleClick() {
         if (navigator.share) {
