@@ -8,7 +8,7 @@ name: Despliegue diario
 
 on:
   schedule:
-    - cron: '0 5 * * *' # 05:00 UTC = 06:00 (invierno) / 07:00 (verano) en España
+    - cron: '43 3 * * *' # 03:43 UTC = 04:43 (invierno) / 05:43 (verano) en España; a horas en punto GitHub se retrasa más
   workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
 
 permissions: {}
