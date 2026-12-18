@@ -3,6 +3,7 @@ title: "Torrijas"
 date: "2027-01-19"
 category: "receta"
 image: "torrijas.jpg"
+related: [pan-torrijas]
 description: "Torrijas. Receta casera paso a paso. Ingredientes: pan de torrijas, leche, piel de naranja, canela, azúcar y huevos."
 ---
 
@@ -10,7 +11,7 @@ Para hacer las torrijas cada uno tiene su propia receta... ¡aquí va la mía!
 
 ## INGREDIENTES
 
-- 1 pan de torrijas (la receta está en la publicación anterior)
+- 1 [pan de torrijas](/post/pan-torrijas)
 - 1 litro de leche
 - La piel de una naranja sin la parte blanca
 - 1 rama de canela
